@@ -59,6 +59,7 @@ def query(
         "tabpfn-v3.5-api",
         "tabpfn-v3.5-tfidf",
         "tabpfn-v3.5-api-simple",
+        "tabpfn-v4-api-simple",
     ):
         monkeypatch.setitem(
             tfm.TFM_REGISTRY,

@@ -153,6 +153,16 @@ TFM_REGISTRY: dict[str, TFMSpec] = {
         max_train_samples=200_000,
         supports_text=True,
     ),
+    "tabpfn-v4-api-simple": TFMSpec(
+        make_classifier=lambda **kw: _make_tabpfn_api(
+            model_path="v4_default", text_handling="simple", regression=False, **kw
+        ),
+        make_regressor=lambda **kw: _make_tabpfn_api(
+            model_path="v4_default", text_handling="simple", regression=True, **kw
+        ),
+        max_train_samples=200_000,
+        supports_text=True,
+    ),
 }
 
 

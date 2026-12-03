@@ -102,19 +102,19 @@ default configuration; a positive budget enables temporal tuning. Pass `seed`
 and `cache_dir` to `fit` to control tuning randomness and feature caching.
 `predict` reuses that cache unless given another `cache_dir`.
 
-`model="client"` uses TabPFN 3.5 with simple text processing; `model="local"`
+`model="client"` uses TabPFN-4 with simple text processing; `model="local"`
 uses TabPFN 3.5 with native TF-IDF. Their explicit recipe selectors are:
 
 | Backend | Selector |
 | --- | --- |
-| Hosted API, simple text | `client-2026-09-28` |
+| Hosted API, simple text | `client-2026-12-01` |
 | Local, native TF-IDF text | `local-2026-09-28` |
 
 Prefix the selector with `tabpfn-rel-` to use it
 as a RelArena model ID. `tabpfn-rel-client-latest` and
 `tabpfn-rel-local-latest` are RelArena aliases for the current versions;
-results record the dated ID. To use the previous defaults, explicitly select
-`model="client-2026-08-15"` or `model="local-2026-08-15"`.
+results record the dated ID. To use a previous recipe, select it explicitly,
+for example `model="client-2026-09-28"` for the hosted TabPFN 3.5 recipe.
 
 Both query fields are required. Use `at_timestamp="test_timestamp"` for the
 context cutoff or an explicit date for another prediction anchor. The database

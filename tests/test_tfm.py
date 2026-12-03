@@ -17,7 +17,7 @@ def test_tabpfn_v3_spec_has_no_text_support() -> None:
     assert not tfm.TFM_REGISTRY["tabpfn-v3"].supports_text
 
 
-@pytest.mark.parametrize("version", ["v3", "v3.5", "v3.5-simple"])
+@pytest.mark.parametrize("version", ["v3", "v3.5", "v3.5-simple", "v4-simple"])
 def test_tabpfn_api_spec_builds_the_client_estimator(
     monkeypatch: pytest.MonkeyPatch,
     version: str,
@@ -35,7 +35,7 @@ def test_tabpfn_api_spec_builds_the_client_estimator(
     monkeypatch.setitem(sys.modules, "tabpfn_client", module)
 
     spec = tfm.TFM_REGISTRY[
-        "tabpfn-v3.5-api-simple"
+        f"tabpfn-{version.removesuffix('-simple')}-api-simple"
         if version.endswith("simple")
         else f"tabpfn-{version}-api"
     ]

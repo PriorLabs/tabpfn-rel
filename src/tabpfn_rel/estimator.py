@@ -24,13 +24,14 @@ class TabPFNRel:
             "client-2026-09-18",
             "client-2026-09-28",
             "local-2026-09-28",
+            "client-2026-12-01",
         ],
     ) -> None:
         """Select the inference backend.
 
         Args:
             model: `"client"` (hosted API) or `"local"` for the latest recipe; a
-                dated selector such as `"client-2026-09-28"` pins one.
+                dated selector such as `"client-2026-12-01"` pins one.
         """
         if model not in (
             "client",
@@ -40,12 +41,13 @@ class TabPFNRel:
             "client-2026-09-18",
             "client-2026-09-28",
             "local-2026-09-28",
+            "client-2026-12-01",
         ):
             raise ValueError(
                 "model must be 'client', 'local', 'local-2026-08-15', "
                 "'client-2026-08-15', "
                 "'client-2026-09-18', 'client-2026-09-28', "
-                "or 'local-2026-09-28'."
+                "'local-2026-09-28', or 'client-2026-12-01'."
             )
         self._model = {
             "client": "tabpfn-rel-client-latest",
