@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "tabpfn-rel"
-version = "0.0.6"
+version = "0.0.7"
 description = "TabPFN for relational prediction with deep feature synthesis and recency-aware contexts."
 readme = "README.md"
 authors = [{ name = "Prior Labs" }]
@@ -27,7 +27,7 @@ Issues = "https://github.com/PriorLabs/tabpfn-rel/issues"
 # tabpfn>=9.1 because earlier releases crash when a column that is entirely
 # missing at fit holds strings at predict.
 local = ["tabpfn>=9.1", "tabpfn-extensions>=0.6.3", "relarena-core[dfs]>=0.0.6,<0.1"]
-api = ["tabpfn-client>=0.6.1", "tabpfn-extensions>=0.6.3", "relarena-core[dfs]>=0.0.6,<0.1"]
+api = ["tabpfn-client>=0.11.1", "tabpfn-extensions>=0.6.3", "relarena-core[dfs]>=0.0.6,<0.1"]
 
 [project.entry-points."relarena.models"]
 tabpfn_rel = "tabpfn_rel.model"

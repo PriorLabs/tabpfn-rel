@@ -29,6 +29,7 @@ only: `tabpfn-rel-local-2026-08-15` runs the local TabPFN v3, and
 `tabpfn-rel-client-2026-08-15` runs
 through the hosted TabPFN API with anchor-table text passed through raw.
 The 2026-09-18 API variant uses TabPFN 3.5, fixed DFS depth 4, and K=200k.
+The 2026-12-01 API variant uses TabPFN-4 with simple text and four estimators.
 `tabpfn-rel-client-latest` and `tabpfn-rel-local-latest` name the current
 client and local versions.
 """
@@ -229,7 +230,7 @@ class TabPFNRelClient20260918Model(TabPFNRelModel):
 
 
 class TabPFNRelV35Model(TabPFNRelModel):
-    """Shared fitting behavior for TabPFN 3.5 recipes."""
+    """Shared fitting behavior for the recipes with automatic hurdle regression."""
 
     def _fit_backend(
         self,
@@ -293,5 +294,20 @@ class TabPFNRelLocal20260928Model(TabPFNRelV35Model):
     name = "tabpfn-rel-local-2026-09-28"
 
 
-registry.register_alias("tabpfn-rel-client-latest", TabPFNRelClient20260928Model.name)
+@register_model(
+    search_space=SearchSpace(
+        default_overrides={
+            **_RELEASE_KNOBS,
+            "n_estimators": 4,
+            "tfm": "tabpfn-v4-api-simple",
+        }
+    )
+)
+class TabPFNRelClient20261201Model(TabPFNRelV35Model):
+    """Hosted TabPFN-4 with simple text."""
+
+    name = "tabpfn-rel-client-2026-12-01"
+
+
+registry.register_alias("tabpfn-rel-client-latest", TabPFNRelClient20261201Model.name)
 registry.register_alias("tabpfn-rel-local-latest", TabPFNRelLocal20260928Model.name)

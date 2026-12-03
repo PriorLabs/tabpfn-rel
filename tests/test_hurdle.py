@@ -11,6 +11,7 @@ from relbench.base import TaskType
 from tabpfn_rel.context import HardPoolContext, hard_pool_subsample_indices
 from tabpfn_rel.model import (
     TabPFNRelClient20260928Model,
+    TabPFNRelClient20261201Model,
     TabPFNRelLocal20260928Model,
 )
 from tabpfn_rel.tfm import TFM_REGISTRY
@@ -110,7 +111,11 @@ def test_positive_stage_contexts_keep_row_times_and_text(backend: None) -> None:
 
 @pytest.mark.parametrize(
     "model_class",
-    [TabPFNRelClient20260928Model, TabPFNRelLocal20260928Model],
+    [
+        TabPFNRelClient20260928Model,
+        TabPFNRelLocal20260928Model,
+        TabPFNRelClient20261201Model,
+    ],
 )
 @pytest.mark.parametrize(
     "task_type", [TaskType.REGRESSION, TaskType.BINARY_CLASSIFICATION]

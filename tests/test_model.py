@@ -382,13 +382,16 @@ def test_dated_client_has_one_fixed_depth_four_configuration() -> None:
 
 
 @pytest.mark.parametrize(
-    "name,backend",
+    "name,backend,n_estimators",
     [
-        ("tabpfn-rel-client-2026-09-28", "tabpfn-v3.5-api-simple"),
-        ("tabpfn-rel-local-2026-09-28", "tabpfn-v3.5-tfidf"),
+        ("tabpfn-rel-client-2026-09-28", "tabpfn-v3.5-api-simple", 8),
+        ("tabpfn-rel-local-2026-09-28", "tabpfn-v3.5-tfidf", 8),
+        ("tabpfn-rel-client-2026-12-01", "tabpfn-v4-api-simple", 4),
     ],
 )
-def test_release_recipes_have_one_default(name: str, backend: str) -> None:
+def test_release_recipes_have_one_default(
+    name: str, backend: str, n_estimators: int
+) -> None:
     space = registry.search_space(name)
     assert space.configs(n_trials=10, seed=0) == [
         {
@@ -397,7 +400,7 @@ def test_release_recipes_have_one_default(name: str, backend: str) -> None:
             "max_depth": 4,
             "subsample_samples": 200_000,
             "pool_inflation": 4.0,
-            "n_estimators": 8,
+            "n_estimators": n_estimators,
             "with_text": True,
             "hurdle": "auto",
             "hurdle_zero_threshold": 0.05,

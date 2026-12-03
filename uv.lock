@@ -2083,7 +2083,7 @@ wheels = [
 
 [[package]]
 name = "tabpfn-client"
-version = "0.6.1"
+version = "0.11.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "backoff" },
@@ -2103,9 +2103,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "xxhash" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b9/c0/df9cc8322cd72da6cec64e8208e6d4a5ad382d0a34df02cd044a035fecf6/tabpfn_client-0.6.1.tar.gz", hash = "sha256:682b96888809372651eff86f2b34ec96a4f38be1ff1cbea8ef9c2921e2df566d", size = 297863, upload-time = "2026-09-28T12:40:39.995Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/91/814a686a2f4a1113499950a814189a01fac0c3492603f0806d9b81d5c6ba/tabpfn_client-0.11.2.tar.gz", hash = "sha256:e7b08d5a5a3e717d5d2cbc0f6868ccb6c7e1d5413dd2a184050f1159c68d4bf1", size = 452302, upload-time = "2026-12-01T10:33:58.176Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/03/8b/574d92d54d133bd3b1146f9cb899702901914a2a96bd58a4d242b7b61ea7/tabpfn_client-0.6.1-py3-none-any.whl", hash = "sha256:40c49a5f06ab7b9f4e9c697433d8fc0fefba8bcf18971d372d9a2737ccda8133", size = 84751, upload-time = "2026-09-28T12:40:38.509Z" },
+    { url = "https://files.pythonhosted.org/packages/88/24/06e616cc009920694a87f900afc741b889b5f7401dac6e30b340543700c1/tabpfn_client-0.11.2-py3-none-any.whl", hash = "sha256:6910f220f636fdbd38f8b737c1755e10c51278298e825cc3b7765abd89cf3f23", size = 149155, upload-time = "2026-12-01T10:33:56.712Z" },
 ]
 
 [[package]]
@@ -2151,7 +2151,7 @@ wheels = [
 
 [[package]]
 name = "tabpfn-rel"
-version = "0.0.6"
+version = "0.0.7"
 source = { editable = "." }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -2197,7 +2197,7 @@ requires-dist = [
     { name = "relarena-core", extras = ["dfs"], marker = "extra == 'local'", specifier = ">=0.0.6,<0.1" },
     { name = "relbench", specifier = "==2.1.2" },
     { name = "tabpfn", marker = "extra == 'local'", specifier = ">=9.1" },
-    { name = "tabpfn-client", marker = "extra == 'api'", specifier = ">=0.6.1" },
+    { name = "tabpfn-client", marker = "extra == 'api'", specifier = ">=0.11.1" },
     { name = "tabpfn-extensions", marker = "extra == 'api'", specifier = ">=0.6.3" },
     { name = "tabpfn-extensions", marker = "extra == 'local'", specifier = ">=0.6.3" },
 ]

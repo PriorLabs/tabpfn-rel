@@ -23,7 +23,8 @@ assert set(relarena_core.registry.names()) == {{
     'tabpfn-rel-local-2026-08-15', 'tabpfn-rel-client-2026-08-15',
     'tabpfn-rel-client-2026-09-18',
     'tabpfn-rel-client-2026-09-28',
-    'tabpfn-rel-local-2026-09-28'
+    'tabpfn-rel-local-2026-09-28',
+    'tabpfn-rel-client-2026-12-01'
 }}
 assert 'relarena.models' not in sys.modules
 for name in ('tabpfn', 'tabpfn_client', 'fastdfs'):
@@ -70,6 +71,7 @@ def test_wrapper_requires_fit_before_prediction() -> None:
             "tabpfn-rel-client-2026-09-28",
         ),
         ("local-2026-09-28", "tabpfn-rel-local-2026-09-28"),
+        ("client-2026-12-01", "tabpfn-rel-client-2026-12-01"),
     ],
 )
 def test_wrapper_selects_registered_model(selector: str, registered: str) -> None:
@@ -81,7 +83,7 @@ def test_wrapper_selects_registered_model(selector: str, registered: str) -> Non
 @pytest.mark.parametrize(
     "alias,dated",
     [
-        ("tabpfn-rel-client-latest", "tabpfn-rel-client-2026-09-28"),
+        ("tabpfn-rel-client-latest", "tabpfn-rel-client-2026-12-01"),
         ("tabpfn-rel-local-latest", "tabpfn-rel-local-2026-09-28"),
     ],
 )
