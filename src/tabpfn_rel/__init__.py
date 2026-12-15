@@ -8,6 +8,7 @@ from relarena_core.userdb import (
 )
 
 from tabpfn_rel.estimator import TabPFNRel
+from tabpfn_rel.events import event_table
 from tabpfn_rel.model import (
     TABPFN_REL_CLIENT_SPACE,
     TABPFN_REL_LOCAL_SPACE,
@@ -27,5 +28,6 @@ __all__ = [
     "TabPFNRelClientModel",
     "TabPFNRelLocalModel",
     "TabPFNRelModel",
+    "event_table",
 ]
 __version__ = "0.0.7"
