@@ -6,6 +6,19 @@ import numpy as np
 import pandas as pd
 
 
+def _event_column(values: list) -> pd.Series:
+    """Infer a column without sending sparse integer keys through float64."""
+    column = pd.Series(values, dtype=object)
+    if pd.api.types.infer_dtype(column, skipna=True) == "integer" and column.hasnans:
+        low, high = int(column.min()), int(column.max())
+        if -(2**63) <= low and high < 2**63:
+            return column.astype("Int64")
+        if low >= 0 and high < 2**64:
+            return column.astype("UInt64")
+        return column  # Python integers outside the fixed-width ranges.
+    return column.infer_objects()
+
+
 def event_table(
     parents: pd.DataFrame,
     *,
@@ -61,7 +74,9 @@ def event_table(
             if any(not pd.api.types.is_scalar(value) for value in payload.values()):
                 raise ValueError(f"{key!r}, item {idx}: declared fields must be scalar")
             rows.append({**payload, entity: key})
-    events = pd.DataFrame(rows, columns=columns[:-1])
+    events = pd.DataFrame(
+        {name: _event_column([row[name] for row in rows]) for name in columns[:-1]}
+    )
     events[timestamp] = pd.to_datetime(
         events[timestamp], format="mixed", utc=True
     ).dt.tz_localize(None)

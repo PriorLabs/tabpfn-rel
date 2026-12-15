@@ -54,3 +54,15 @@ def test_array_records_ties_empty_lists_and_optional_total() -> None:
 def test_unusable_events_raise(groups: list) -> None:
     with pytest.raises(ValueError):
         expand(groups, running_total_of="units")
+
+
+@pytest.mark.parametrize("first", [123, 2**53, 2**63])
+def test_sparse_integer_payload_joins_exact_keys(first: int) -> None:
+    result = expand(
+        [[move(1, 1, first), {"id": 2, "at": "2025-01-02"}, move(3, 3, first + 1)]]
+    )
+    lookup = pd.DataFrame({"units": [first, first + 1], "name": ["a", "b"]})
+    assert pd.api.types.is_integer_dtype(result.units)
+    assert result.units.isna().tolist() == [False, True, False]
+    joined = result.merge(lookup, on="units", how="left", validate="many_to_one")
+    assert joined.name.fillna("missing").tolist() == ["a", "missing", "b"]
