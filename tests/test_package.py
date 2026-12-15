@@ -24,7 +24,9 @@ assert set(relarena_core.registry.names()) == {{
     'tabpfn-rel-client-2026-09-18',
     'tabpfn-rel-client-2026-09-28',
     'tabpfn-rel-local-2026-09-28',
-    'tabpfn-rel-client-2026-12-01'
+    'tabpfn-rel-client-2026-12-01',
+    'tabpfn-rel-client-windows',
+    'tabpfn-rel-local-windows'
 }}
 assert 'relarena.models' not in sys.modules
 for name in ('tabpfn', 'tabpfn_client', 'fastdfs'):
@@ -72,6 +74,8 @@ def test_wrapper_requires_fit_before_prediction() -> None:
         ),
         ("local-2026-09-28", "tabpfn-rel-local-2026-09-28"),
         ("client-2026-12-01", "tabpfn-rel-client-2026-12-01"),
+        ("client-windows", "tabpfn-rel-client-windows"),
+        ("local-windows", "tabpfn-rel-local-windows"),
     ],
 )
 def test_wrapper_selects_registered_model(selector: str, registered: str) -> None:

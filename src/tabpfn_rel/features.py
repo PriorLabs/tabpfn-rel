@@ -9,6 +9,9 @@ timestamp / entity key — information DFS drops):
      look-back pool built on the train labels (state: the pool).
   3. **Raw text** — the anchor table's free-text columns, passed through as raw
      strings for the TFM's estimator to embed (state: the column list).
+  4. **Rolling time windows** — last-N-day summaries and last-k values of linked event
+     tables, including events of linked entities (see `tabpfn_rel.windows`;
+     state: the column list).
 
 `FeaturePipeline` assembles the additions a model config enables: `fit`
 (on the full train labels) learns any state and returns the augmented train frame;
@@ -23,6 +26,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from relbench.base import Database, EntityTask, Table
+
+from tabpfn_rel.windows import WindowConfig, WindowFeaturizer
 
 # -- calendar ----------------------------------------------------------------
 
@@ -248,9 +253,9 @@ class RawTextFeaturizer:
 class FeaturePipeline:
     """The opt-in feature additions a `tabpfn-rel` config enables (see module doc).
 
-    Additions are applied in a fixed order — calendar, history lags, text — so the
-    train and val/test frames carry an identical column schema. Stateless with every
-    knob off.
+    Additions are applied in a fixed order — calendar, history lags, windows, text —
+    so the train and val/test frames carry an identical column schema. Stateless with
+    every knob off.
     """
 
     def __init__(self, config: dict[str, Any]) -> None:
@@ -261,12 +266,19 @@ class FeaturePipeline:
         )
         self._string_text = config.get("tfm") == "tabpfn-v3.5-tfidf"
         self.text = RawTextFeaturizer() if config.get("with_text") else None
+        window_cfg = WindowConfig.from_config(config)
+        self.windows = WindowFeaturizer(window_cfg) if window_cfg is not None else None
         self._history_pool: pd.DataFrame | None = None
 
     @property
     def enabled(self) -> bool:
         """Whether any addition is active."""
-        return self.calendar or self.n_lags > 0 or self.text is not None
+        return (
+            self.calendar
+            or self.n_lags > 0
+            or self.windows is not None
+            or self.text is not None
+        )
 
     def fit_transform(
         self, df: pd.DataFrame, task: EntityTask, train_table: Table, db: Database
@@ -282,6 +294,8 @@ class FeaturePipeline:
                 target_col=task.target_col,
             )
             df = self._attach_lags(df, train_table.df, task)
+        if self.windows is not None:
+            df = self.windows.fit(df, db, task, train_table)
         if self.text is not None:
             raw = self.text.fit(db, task, train_table)
             df = attach_text(
@@ -298,6 +312,8 @@ class FeaturePipeline:
             df = attach_calendar(df, table.df, task.time_col)
         if self.n_lags > 0:
             df = self._attach_lags(df, table.df, task)
+        if self.windows is not None:
+            df = self.windows.transform(df, db, task, table)
         if self.text is not None:
             raw = self.text.transform(db, task, table)
             df = attach_text(

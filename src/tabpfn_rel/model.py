@@ -311,3 +311,46 @@ class TabPFNRelClient20261201Model(TabPFNRelV35Model):
 
 registry.register_alias("tabpfn-rel-client-latest", TabPFNRelClient20261201Model.name)
 registry.register_alias("tabpfn-rel-local-latest", TabPFNRelLocal20260928Model.name)
+
+
+#: Rolling time windows on top of the current hosted recipe: last-7 and last-30-day
+#: summaries plus the last 3 values of every linked event table, including the
+#: events of linked entities (see `tabpfn_rel.windows`). The station's own past
+#: labels (`with_history_features`) are on too, so the windows are measured
+#: against the strongest built-in recency signal.
+_WINDOW_KNOBS = {
+    "window_days": [7, 30],
+    "window_last_k": 3,
+    "with_history_features": True,
+}
+
+
+@register_model(
+    search_space=SearchSpace(
+        default_overrides={
+            **_RELEASE_KNOBS,
+            **_WINDOW_KNOBS,
+            "n_estimators": 4,
+            "tfm": "tabpfn-v4-api-simple",
+        }
+    )
+)
+class TabPFNRelClientWindowsModel(TabPFNRelV35Model):
+    """Hosted TabPFN-4 with simple text and rolling time windows."""
+
+    name = "tabpfn-rel-client-windows"
+
+
+@register_model(
+    search_space=SearchSpace(
+        default_overrides={
+            **_RELEASE_KNOBS,
+            **_WINDOW_KNOBS,
+            "tfm": "tabpfn-v3.5-tfidf",
+        }
+    )
+)
+class TabPFNRelLocalWindowsModel(TabPFNRelV35Model):
+    """Local TabPFN 3.5 with native TF-IDF and rolling time windows."""
+
+    name = "tabpfn-rel-local-windows"
