@@ -126,6 +126,31 @@ entering predictions. See
 To benchmark TabPFN-Rel against other methods, see
 [RelArena](https://github.com/PriorLabs/relarena).
 
+### Timestamped event lists
+
+If an entity has a list of timestamped records, expand it into a linked table
+before loading the database. For inventory movements, a running total preserves
+whether a shipment happened before a receipt, even when both orders finish
+with the same balance.
+
+```python
+from tabpfn_rel import event_table
+
+# batches has a unique batch_id and a moves column containing lists of
+# dictionaries with move_id, at and signed units.
+moves = event_table(
+    batches, entity="batch_id", records="moves", event_id="move_id",
+    timestamp="at", fields=["units"], running_total_of="units",
+)
+batches.drop(columns="moves").to_parquet("batches.parquet", index=False)
+moves.to_parquet("moves.parquet", index=False)
+```
+
+Declare `move_id` as the child primary key, `at` as its time column and
+`batch_id` as a foreign key to `batches`. The first movement has a missing
+`gap_days`. The optional `running_total` starts from zero for each batch
+and includes movements through the current event.
+
 ## Let a coding agent set it up
 
 The `relational-prediction` agent skill guides Claude Code or Codex from raw
